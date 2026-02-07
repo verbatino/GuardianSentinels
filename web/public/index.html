@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian Sentinels - Family Hub</title>
+    <!-- Assets -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Third Party -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body class="theme-kuba">
+    <div id="demo-bar" class="demo-mode-overlay"></div>
+    <div id="gs-logger"></div>
+
+    <header>
+        <div class="logo-area">
+            <span class="material-symbols-outlined logo-icon">shield_with_heart</span>
+            <strong>Family Sentinels</strong>
+        </div>
+        <div class="header-controls">
+            <div id="console-btn" onclick="toggleConsole()" class="header-btn primary">
+                <span class="material-symbols-outlined" style="font-size:18px;">terminal</span>
+                <span>Logs</span>
+            </div>
+            <div id="demo-btn" onclick="toggleDemo()" class="header-btn">
+                <span class="material-symbols-outlined" style="font-size:18px;">science</span>
+                <span id="demo-label">Enter Demo</span>
+            </div>
+            <div class="status-pill">
+                <span id="st-icon" class="material-symbols-outlined offline blink"
+                    style="font-size:18px;">sensors_off</span>
+                <span id="st-text">Scanning Pulse...</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-shell">
+        <aside id="sidebar">
+            <div
+                style="padding: 16px 24px; font-size: 11px; font-weight: 700; color: #5f6368; text-transform: uppercase;">
+                Profiles</div>
+            <div id="sidebar-items">
+                <!-- Dynamically rendered -->
+                <div style="padding: 20px; color: #aaa; font-size: 12px;">Initializing profiles...</div>
+            </div>
+
+            <div class="sync-card">
+                <div id="sync-badge" class="status-badge badge-pending">Disconnected</div>
+                <div id="sync-info" style="margin-bottom:8px; font-size:10px;">Link a device to start monitoring.</div>
+                <input type="text" id="uid-input" placeholder="Paste UID from phone..." class="pairing-input"
+                    style="width:100%; padding:6px; font-size:10px; border:1px solid #ccc; border-radius:4px; margin-bottom:8px;">
+                <div style="display:flex; gap:4px; margin-bottom:4px;">
+                    <button onclick="saveUid()"
+                        style="flex:1; padding:8px; font-size:11px; cursor:pointer; background:#eee; border:1px solid #ccc; border-radius:4px; font-weight:700;">Connect
+                        Manual UID</button>
+                    <button id="btn-unlink" onclick="unlinkDevice()" title="Unlink device"
+                        style="padding:8px; font-size:11px; cursor:pointer; background:#fce8e6; color:#ea4335; border:1px solid #ea4335; border-radius:4px; font-weight:700; display:none;">
+                        <span class="material-symbols-outlined" style="font-size:16px;">link_off</span>
+                    </button>
+                </div>
+                <button onclick="showUIDDebugInfo()"
+                    style="width:100%; padding:4px; font-size:9px; cursor:pointer; background:#f8f9fa; border:1px solid #dadce0; border-radius:4px; color:#5f6368;">
+                    🔧 Show UID Info (Debug)
+                </button>
+            </div>
+
+            <!-- Keyword Management Section -->
+            <div class="keyword-card">
+                <div style="font-size:11px; font-weight:700; color:#5f6368; margin-bottom:8px;">RISKY KEYWORDS</div>
+                <div style="display:flex; gap:4px; margin-bottom:8px;">
+                    <input type="text" id="keyword-input" placeholder="Add keyword..."
+                        style="flex:1; padding:6px; font-size:10px; border:1px solid #ccc; border-radius:4px;">
+                    <button onclick="addKeyword()"
+                        style="padding:6px 12px; font-size:10px; cursor:pointer; background:var(--google-blue); color:white; border:none; border-radius:4px; font-weight:700;">
+                        ADD
+                    </button>
+                </div>
+                <div class="keyword-list-container">
+                    <div id="keyword-list" style="display:flex; flex-wrap:wrap; gap:4px;">
+                        <!-- Keywords will be rendered here -->
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:auto; padding:20px; font-size:10px; color:#999; border-top:1px solid #eee;">
+                <strong>Web Session ID:</strong><br><span id="debug-uid">---</span>
+            </div>
+        </aside>
+
+        <main>
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:32px;">
+                <div>
+                    <h1 id="view-title" style="font-size: 32px; font-weight: 400; margin-bottom:4px;">Scanning...</h1>
+                    <p id="view-subtitle" style="color: #5f6368; font-size:14px;">Gemini 3 Pulse Discovery</p>
+                </div>
+                <div style="display:flex; gap:12px;">
+                    <button id="btn-request" class="btn-pulse">
+                        <span class="material-symbols-outlined">psychology</span>
+                        REQUEST DEVICE REPORT
+                    </button>
+                </div>
+            </div>
+
+            <div id="feed"></div>
+        </main>
+    </div>
+
+    <div id="mock-box" class="presentation-tools" style="display:none;">
+        <button onclick="triggerMock()" class="btn-promo">
+            <span class="material-symbols-outlined">warning</span> SHOW HACKATHON ALERT
+        </button>
+    </div>
+
+    <!-- Application Initialization -->
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

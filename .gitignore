@@ -1,0 +1,28 @@
+# IDE settings
+.vscode/
+.idea/
+*.iml
+*.iws
+
+# Planning and notes
+planning/
+
+# Android/Gradle
+**/local.properties
+**/google-services.json
+.gradle/
+build/
+app/build/
+captured_*.png
+
+# Firebase
+.firebase/
+fire-debug.log
+
+# Node/Web
+node_modules/
+dist/
+
+# System files
+.DS_Store
+Thumbs.db
